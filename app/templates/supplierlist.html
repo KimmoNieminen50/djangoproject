@@ -2,8 +2,55 @@
 
 {% block content %}
 
-<h1>Suppliers</h1>
+<br/>
+<div id="add-div"></div>
+<br/>
 
-{{x}}
+<h1 style="color: darkgreen">Suppliers</h1>
 
+<button id="add-btn" class="btn btn-success" onclick="showaddform()">Add New Supplier</button>
+
+{% for s in suppliers %}
+<div class="card" style="width: 50rem;">
+    <div class="card-body">
+        <h4 class="card-title">{{ s.companyname }}</h4>
+        <p class="card-text">Contact: {{ s.contactname }} | Phone: {{s.phone}} | Email: {{s.email}}</p>
+        <p class="card-text">Address: {{ s.address }} | Country: {{s.country}}</p>
+        <a href="/edit-supplier-get/{{s.id}}/" class="btn btn-primary">Edit</a>
+        <a href="/confirm-delete-supplier/{{s.id}}/" class="btn btn-danger">Delete</a>
+        <a href="/products-by-supplier/{{s.id}}/" class="btn btn-secondary">{{s.companyname}} Products</a>
+    </div>
+</div>
+
+{% endfor %}
+
+<script>
+    let x = `
+        <h2 style="color: lightblue">Please fill in form</h2>
+        <div class="card" style="width: 30rem;">
+            <div class="card-body">
+                <form method="POST" action="/add-supplier/" >
+                    {% csrf_token %}
+                    <input class="card-text" type="text" name="companyname" placeholder="Company Name" required/>
+                    <input class="card-text" type="text" name="contactname" placeholder="Contact Name" required/>
+                    <input class="card-text" type="text" name="address" placeholder="Address" required/>
+                    <input class="card-text" type="text" name="phone" placeholder="Phone" required/>
+                    <input class="card-text" type="text" name="email" placeholder="Email" required/>
+                    <input class="card-text" type="text" name="country" placeholder="Country" required/>
+                    <br/>
+                    <input type="submit" class="btn btn-success" value="Confirm" name="">
+                    <input type="submit" class="btn btn-secondary" id="hide-btn" onclick="hideaddform()" value="Cancel" name="">
+                </form>
+            </div>
+        </div> `  
+        
+    function showaddform() {
+        document.getElementById("add-div").innerHTML = x;
+    }
+
+    function hideaddform() {
+        document.getElementById("add-div").innerHTML = "";
+    }
+
+</script>
 {% endblock %}
